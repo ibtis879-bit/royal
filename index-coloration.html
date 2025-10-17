@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دورة الحلاقة النسائية</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f9f6ef;
+      color: #222;
+    }
+
+    h2 {
+      text-align: center;
+      color: #d4a017;
+      margin: 20px 0;
+      font-size: 24px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      padding: 10px;
+    }
+
+    .card {
+      background: white;
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .card p {
+      margin: 10px;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .price {
+      color: #000;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      background: #001f54;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #123a8a;
+    }
+
+    /* Popup form */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .popup.active {
+      display: flex;
+    }
+
+    .popup-content {
+      background: #f9f6ef;
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .popup-content h2 {
+      color: #d4a017;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      background: white;
+    }
+
+    form button {
+      width: 100%;
+      background: #001f54;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #123a8a;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        width: 90%;
+      }
+      h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>دورة صباغة الشعر</h2>
+
+  <div class="cards">
+    <div class="card">
+      <img src="c1.jpg" alt="style1">
+      <p>4 أشهر : <span class="price">15.000 دج للشهر</span></p>
+      <button class="btn" onclick="openForm('4 أشهر')">التسجيل</button>
+    </div>
+    <div class="card">
+      <img src="c3.jfif" alt="style3">
+      <p>أسبوع : <span class="price">35.000 دج</span></p>
+      <button class="btn" onclick="openForm('أسبوع')">التسجيل</button>
+    </div>
+  </div>
+
+  <!-- Popup Form -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <button class="close-btn" onclick="closeForm()">×</button>
+      <h2>دورة الحلاقة النسائية</h2>
+      <form id="registerForm">
+        <label>الاسم الكامل:</label>
+        <input type="text" id="name" placeholder="اكتبي اسمك الكامل" required>
+
+        <label>رقم الهاتف:</label>
+        <input type="tel" id="phone" placeholder="06-XXXXXXX" required>
+
+        <label>المدة:</label>
+        <select id="duration">
+          <option value="">اختيار المدة</option>
+          <option value="أسبوع">أسبوع</option>
+          <option value="4 أشهر">4 أشهر</option>
+        </select>
+
+        <button type="submit">إرسال التسجيل</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const popup = document.getElementById('popup');
+    const durationSelect = document.getElementById('duration');
+
+    function openForm(duration) {
+      popup.classList.add('active');
+      durationSelect.value = duration;
+    }
+
+    function closeForm() {
+      popup.classList.remove('active');
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const duration = document.getElementById('duration').value;
+
+      // 🔹 ضعي هنا رقم الواتساب الخاص بك بصيغة دولية
+      const whatsappNumber = "213664142521"; // ← بدليه برقمك الحقيقي
+
+      const message = `مرحباً \nأرغب في التسجيل في دورة صباغة الشعر :\n\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالمدة: ${duration}`;
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+
+      closeForm();
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
+
